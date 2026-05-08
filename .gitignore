@@ -1,0 +1,11 @@
+# Arquivo de configuração local — contém dados pessoais/sensíveis
+# Cada desenvolvedor tem o seu próprio. Não vai pro repositório.
+.env
+config.js
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

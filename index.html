@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 id="app-name">Lista de Tarefas</h1>
+        <p id="welcome-message">Carregando...</p>
+        <p class="author">por <span id="author-name"></span></p>
+      </header>
+
+      <main>
+        <div class="input-area">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Digite uma nova tarefa..."
+            autocomplete="off"
+          />
+          <button id="add-btn">Adicionar</button>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="pending">Pendentes</button>
+          <button class="filter-btn" data-filter="done">Concluídas</button>
+        </div>
+
+        <ul id="task-list"></ul>
+
+        <div class="summary">
+          <span id="task-count">0 tarefas</span>
+          <button id="clear-done-btn">Limpar concluídas</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- config.js carrega as configurações locais (está no .gitignore) -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
