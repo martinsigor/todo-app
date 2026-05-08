@@ -16,12 +16,19 @@
 
       <main>
         <div class="input-area">
-          <input
-            type="text"
-            id="task-input"
-            placeholder="Digite uma nova tarefa..."
-            autocomplete="off"
-          />
+          <div class="input-fields">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Digite uma nova tarefa..."
+              autocomplete="off"
+            />
+            <textarea
+              id="desc-input"
+              placeholder="Descrição (opcional)..."
+              rows="2"
+            ></textarea>
+          </div>
           <button id="add-btn">Adicionar</button>
         </div>
 

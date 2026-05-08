@@ -20,6 +20,7 @@ let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 let currentFilter = "all";
 
 const taskInput = document.getElementById("task-input");
+const descInput = document.getElementById("desc-input");
 const addBtn = document.getElementById("add-btn");
 const taskList = document.getElementById("task-list");
 const taskCount = document.getElementById("task-count");
@@ -48,7 +49,10 @@ function renderTasks() {
       li.className = "task-item" + (task.done ? " done" : "");
       li.innerHTML = `
         <input type="checkbox" ${task.done ? "checked" : ""} data-id="${task.id}" />
-        <span>${escapeHtml(task.text)}</span>
+        <div class="task-content">
+          <span class="task-title">${escapeHtml(task.text)}</span>
+          ${task.desc ? `<span class="task-desc">${escapeHtml(task.desc)}</span>` : ""}
+        </div>
         <button class="delete-btn" data-id="${task.id}" title="Remover">✕</button>
       `;
       taskList.appendChild(li);
@@ -64,10 +68,12 @@ function addTask() {
   const text = taskInput.value.trim();
   if (!text) return;
 
-  tasks.unshift({ id: Date.now(), text, done: false });
+  const desc = descInput.value.trim();
+  tasks.unshift({ id: Date.now(), text, desc, done: false });
   saveTasks();
   renderTasks();
   taskInput.value = "";
+  descInput.value = "";
   taskInput.focus();
 }
 
